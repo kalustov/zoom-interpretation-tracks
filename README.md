@@ -50,7 +50,7 @@ pip install -r requirements.txt
    - the video (**Shared screen with speaker view**, `.mp4`),
    - every **Audio only – Interpretation** file (`.m4a`).
 2. If the recording was **trimmed** in Zoom, restore the original first (open the recording → *Restore* below the player). A trimmed video is shorter than the interpretation files and will be out of sync.
-3. Put the files into the repository folder (or any other folder, see `--folder`). There must be **exactly one `.mp4`** in the folder. Interpretation files are recognised by `interpret` in their name.
+3. Put the files into one folder: the repository folder or any other folder (see [Working folder](#working-folder)). There must be **exactly one `.mp4`** in the folder. Interpretation files are recognised by `interpret` in their name.
 
 Media files and `languages.json` are listed in `.gitignore`, so they are never committed.
 
@@ -61,6 +61,18 @@ python zoom_tracks.py detect    # inventory + language detection, changes nothin
 python zoom_tracks.py rename    # rename interpretation files to interp_<lang>.m4a
 python zoom_tracks.py build     # build meeting_multilang.mkv
 ```
+
+### Working folder
+
+All commands accept `--folder PATH`: the folder that holds the source files (the `.mp4` and the interpretation `.m4a` files). `languages.json` and the output MKV are written to the same folder. Without `--folder`, the current folder is used.
+
+```bash
+python zoom_tracks.py detect --folder D:\Zoom\2026-12-10
+python zoom_tracks.py rename --folder D:\Zoom\2026-12-10
+python zoom_tracks.py build  --folder D:\Zoom\2026-12-10
+```
+
+This way the recordings can stay outside the repository, one folder per meeting.
 
 ### `detect`
 
@@ -92,10 +104,9 @@ Options:
 | Option | Default | Meaning |
 |---|---|---|
 | `--plain` | off | No mixing; copy all tracks as they are (seconds, no re-encoding) |
-| `--out NAME` | `meeting_multilang.mkv` | Output file name (overwritten if it exists) |
+| `--out NAME` | `meeting_multilang.mkv` | Output file name inside the working folder (overwritten if it exists) |
 | `--threshold X` | `0.02` | Lower → original is ducked at quieter interpreter speech |
 | `--release MS` | `1500` | How long the interpreter must be silent before the original comes back |
-| `--folder PATH` | `.` | Folder with the recording |
 
 Tip: test the ducking settings on a short piece before the full run. Cut a few minutes from the finished file, e.g. `ffmpeg -ss 00:40:00 -t 300 -i meeting_multilang.mkv -map 0 -c copy test.mkv`.
 
