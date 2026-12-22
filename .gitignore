@@ -1,0 +1,14 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Zoom recordings and results (never commit media)
+*.mp4
+*.m4a
+*.mkv
+*.vtt
+*.txt
+!requirements.txt
+languages.json
